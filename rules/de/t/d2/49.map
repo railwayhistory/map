@@ -238,41 +238,74 @@ with detail = 2 {
 with detail = 2 {
     let ce = path("d2.de.4950");
 
-    with link = "line.de.4950" {
-        track(:first :double :cat:ac15 :pax, ce[:cra, :hal.yw]);
-        track(:first :double :pax, ce[:hal.yw, :cap]);
-        track(:first :double :cat:ac15 :pax, ce[:cap, :hei.yh]);
-        track(:first :double :cat:ac15 :pax, ce[:hei.ye, :lew]);
-        track(:first :cat:ac15 :pax, ce[:lew, :stb]);
+    with railway = :first :double :cat:ac15 :pax {
+        with link = "point.de.Crailsheim", railway = :station {
+            track(ce[:cra, :cra.yg]);
+            statdot(ce[:cra]);
+            slabel(:right :bold, ce[:cra] + (1.5dt, 1.0dt), "Crailsheim");
+        }
 
-        line_badge(:cat:ac15 :pax, ce[:cra.yg + 6.5km], "4950");
-        line_badge(:cat:ac15 :pax, ce[:cap + 8km], "4950");
-        line_badge(:cat:ac15 :pax, ce[:lew + 3.8km] @ -3 >> 0.6dt, "4950");
+        with link = "line.de.4950" {
+            track(ce[:cra.yg - 0.1dl, :cra.yg + 9.8km + 0.1dl]);
+            line_label(:right:s, ce[:cra.yg + 9.8km] >> 0.5md, "4950");
+            track(ce[:cra.yg + 9.8km - 0.1dl, :hal]);
+        }
+
+        with link = "point.de.Schwäbisch-Hall-Hessental", railway = :station {
+            track(ce[:hal, :hal.yw]);
+            statdot(ce[:hal]);
+            slabel(:right, ce[:hal] + (1.0dt, 1dt),
+                vbox(:top:left, "Schwäbisch Hall-", "Hessental")
+            );
+        }
     }
 
-    with link = "point.de.Crailsheim" {
-        with layer = 1 marker(:statdot :cat:ac15 :pax, ce[:cra]);
-        slabel(:right :cat:ac15 :pax, ce[:cra] + (1.5dt, 1.0dt),
-            span(:bold, "Crailsheim")
-        );
+    with railway = :first :double :pax {
+        with link = "line.de.4950" {
+            track(ce[:hal.yw - 0.1dl, :hal.yw + 9.5km + 0.1dl]);
+            line_label(:left:ne, ce[:hal.yw + 9.5km] << 0.5md, "4950");
+            track(ce[:hal.yw + 9.5km - 0.1dl, :wal.yf + 0.1dl]);
+        }
+
+        with link = "point.de.Waldenburg-Württ", railway = :station {
+            track(ce[:wal.yf, :wal]);
+            statdot(ce[:wal]);
+            slabel(:left, ce[:wal] + (0.5dt, 1.0dt),
+                vbox(:top:right, "Walden-", "burg  ", span(:light, "(Württ) "))
+            );
+        }
+
+        with link = "line.de.4950" {
+            track(ce[:wal, :cap]);
+        }
     }
 
-    with link = "point.de.Schwäbisch-Hall-Hessental" {
-        with layer = 1 marker(:statdot :cat:ac15 :pax, ce[:hal]);
-        slabel(:right :cat:ac15 :pax, ce[:hal] + (1.0dt, 1dt),
-            vbox(:top:left, "Schwäbisch Hall-", "Hessental")
-        );
-    }
+    with railway = :first :double :cat:ac15 :pax {
+        with link = "line.de.4950" {
+            track(ce[:cap - 0.1dl, :cap + 8km + 0.1dl]);
+            line_label(
+                :right:e, ce[:cap + 8km] >> 0.5md, (0dt, -0.2dt), "4950"
+            );
+            track(ce[:cap + 8km - 0.1dl, :kar.ym + 0.1dl]);
+        }
 
-    with link = "point.de.Waldenburg-Württ" {
-        with layer = 1 marker(:statdot :pax, ce[:wal]);
-        slabel(:left :pax, ce[:wal] + (0.5dt, 1.0dt),
-            vbox(:top:right, "Walden-", "burg  ", span(:light, "(Württ) "))
-        );
-    }
+        with link = "point.de.Heilbronn-Karlstor", railway = :station {
+            track(ce[:kar.ym, :kar]);
+            statdot(:removed, ce[:kar]);
+        }
 
-    with link = "point.de.Heilbronn-Karlstor" {
-        with layer = 1 marker(:statdot :removed, ce[:kar]);
+        with link = "line.de.4950" {
+            track(ce[:kar, :hei.yh]);
+        }
+
+        # point.de.Heilbronn-Hbf  de.4900
+
+        with link = "line.de.4950" {
+            track(ce[:hei.ye - 0.1dl, :sww]);
+            track(:single, ce[:sww - 0.1dl, :sww + 1.1km + 0.1dl]);
+            line_label(:right:s, ce[:sww + 1.1km] >> 0.5mt, "4950");
+            track(:single, ce[:sww + 1.1km - 0.1dl, :stb]);
+        }
     }
 }
 
