@@ -6,6 +6,8 @@ Additions
 
 Updates
 
+* Line _DE 4950_ (Crailsheim – Stebbach) was double tracked between
+  Leingarten and Schwaigern Wests in 2025. ([#199])
 * Line _DE 6326_ (Schönwalde – Lubmin Gbf) has tourist service on weekends
   during summer holidays since July 2026. ([#198])
 
@@ -20,6 +22,7 @@ Corrections
 [#196]: https://github.com/railwayhistory/map/pull/196
 [#197]: https://github.com/railwayhistory/map/pull/197
 [#198]: https://github.com/railwayhistory/map/pull/198
+[#199]: https://github.com/railwayhistory/map/pull/199
 
 
 ## 2026-11-21
