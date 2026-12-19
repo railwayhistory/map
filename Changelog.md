@@ -8,10 +8,14 @@ Updates
 
 Corrections
 
-* Line _FR 530_ has regular passenger service between La Roche-sur-Yon and
-  La Rochelle. ([#196]
+* Line _FR 530_ (Nantes – Saintes) has regular passenger service between La
+  Roche-sur-Yon and La Rochelle. ([#196]
+* Line _IT VCC_ (Ventimiglia – Ventimiglia confine) is electrified with
+  1500 V DC in the station of Ventimiglia and for a stretch west of it.
+  ([#197])
 
 [#196]: https://github.com/railwayhistory/map/pull/196
+[#197]: https://github.com/railwayhistory/map/pull/197
 
 
 ## 2026-11-21
