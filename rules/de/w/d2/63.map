@@ -165,23 +165,19 @@ with detail = 2 {
 with detail = 2 {
     let sl = path("d2.de.6326");
 
-    with link = "line.de.6326" {
-        track(:second, sl[:son, :lug]);
+    with railway = :second :tourist {
+        with link = "line.de.6326" {
+            track(sl[:son, :lug - 8km + 0.1dl]);
+            line_label(:right:w, sl[:lug - 8km] >> 0.5mt, "6326");
+            track(sl[:lug - 8km + 0.1dl, :lug]);
+        }
 
-        guide(:linenum,
-                sl[:lug - 8km] >> 0.7dt
-            --  sl[:lug - 8km] >> 3.0dt
-        );
-        label(:linenum, sl[:lug - 8km] >> 3.0dt + (0dt, 0.2dt),
-            hbox(:left:middle, " 6326")
-        );
-    }
-
-    with link = "point.de.Lubmin-Gbf" {
-        with layer = 1 marker(:statdot, sl[:lug]);
-        slabel(:top, sl[:lug] + (0dt, -1.0dt),
-            vbox(:center:bottom, "Lubmin", "Gbf")
-        );
+        with link = "point.de.Lubmin-Gbf" {
+            statdot(sl[:lug]);
+            slabel(:top, sl[:lug] + (0dt, -0.8dt),
+                vbox(:center:bottom, "Lubmin", "Gbf")
+            );
+        }
     }
 }
 
