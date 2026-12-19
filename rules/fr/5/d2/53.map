@@ -2,98 +2,144 @@
 with detail = 2 {
     let ns = path("d2.fr.530");
 
-    with link = "line.fr.530" {
-        track(:first :double :cat:ac25 :pax, ns[:nan.yr, :roy]);
-        track(:first, ns[:roy, :roc]);
-        track(:first :double :cat:ac25 :pax, ns[:roc, :roc.yn]);
-        track(:first :double :pax, ns[:roc.yn, :sai.yr]);
+    with railway = :first :double :cat:ac25 :pax {
+        with link = "line.fr.530" {
+            track(ns[:nan.yr - 0.1dl, :nan.yr + 8.5km + 0.1dl]);
+            line_label(
+                :left:s, ns[:nan.yr + 8.5km] << 0.5md, (0.2dt, 0dt), "530"
+            );
+            track(ns[:nan.yr + 8.5km - 0.1dl, :pal]);
+        }
 
-        guide(:linenum :cat:ac25 :pax,
-                ns[:nan.yr + 8.5km] << 1dt
-            --  ns[:nan.yr + 8.5km] << 3dt
-        );
-        label(:linenum :cat:ac25 :pax, ns[:nan.yr + 8.5km] << 3dt,
-            hbox(:center:bottom, "530")
-        );
-        line_badge(:cat:ac25 :pax, ns[:cli + 20km] @ -2 >> 0.2dt, "530");
-        line_badge(:open, ns[:vel - 20km] @ -1 << 0.15dt, "530");
-        line_badge(:open, ns[:roc - 17.5km] >> 0.15dt, "530");
-        guide(:linenum :pax,
-                ns[:roc + 10km] >> 1dt
-            --  ns[:roc + 10km] >> 3dt
-        );
-        label(:linenum :pax, ns[:roc + 10km] >> 3.5dt,
-            hbox(:right:middle, "530")
-        );
-        guide(:linenum :pax,
-                ns[:cab + 11km] << 1dt
-            --  ns[:cab + 11km] << 3dt
-        );
-        label(:linenum :pax, ns[:cab + 11km] << 3dt,
-            hbox(:center:bottom, "530")
-        );
-        guide(:linenum :pax,
-                ns[:tai + 4.5km] >> 1dt
-            --  ns[:tai + 4.5km] >> 3dt
-        );
-        label(:linenum :pax, ns[:tai + 4.5km] >> 3.5dt,
-            hbox(:right:middle, "530")
-        );
+        with link = "point.fr.Le-Pallet", railway = :station {
+            track(ns[:pal, :pal.yv]);
+            statdot(ns[:pal]);
+            slabel(:left, ns[:pal] + (-1.5dt, 2.5dt), "La Pallet");
+        }
+
+        with link = "line.fr.530" {
+            track(ns[:pal.yv - 0.1dl, :pal.yv + 4km + 0.1dl]);
+            line_label(
+                :right:e, ns[:pal.yv + 4km] >> 0.5md, (0dt, 0.3dt), "530"
+            );
+            track(ns[:pal.yv + 4km - 0.1dl, :cli]);
+        }
+
+        with link = "point.fr.Clisson", railway = :station {
+            track(ns[:cli, :cli.yc]);
+            statdot(ns[:cli]);
+            slabel(:right, ns[:cli] + (1.5dt, 0dt), "Clisson");
+        }
+
+        with link = "line.fr.530" {
+            track(ns[:cli.yc - 0.1dl, :cli.yc + 12.5km + 0.1dl]);
+            line_label(:right:e, ns[:cli.yc + 12.5km] >> 0.5md, "530");
+            track(ns[:cli.yc + 12.5km - 0.1dl, :roy.yb - 12km + 0.1dl]);
+            line_label(:left:w, ns[:roy.yb - 12km] << 0.5md, "530");
+            track(ns[:roy.yb - 12km - 0.1dl, :roy.yb + 0.1dl]);
+        }
+
+        with link = "point.fr.La-Roche-sur-Yon", railway = :station {
+            track(ns[:roy.yb, :roy.ys]);
+            statdot(ns[:roy]);
+            slabel(:left, ns[:roy] + (-1.7dt, 0.8dt),
+                "La Roche-sur-Yon"
+            );
+        }
     }
 
-    with link = "point.fr.Le-Pallet" {
-        statdot(:cat:ac25 :pax, ns[:pal]);
-        slabel(:left :cat:ac25 :pax, ns[:pal] + (-1dt, 0.5dt),
-            hbox(:right:top, "La Pallet")
-        );
+    with railway = :first :pax {
+        with link = "line.fr.530" {
+            track(
+                    ns[:roy.ys - 0.1dl, :roy.ys] << 0.5md >> 0.5mt
+                ..  ns[:roy.xs, :roy.ys + 11.8km + 0.1dl]
+            );
+            line_label(
+                :left:sw, ns[:roy.ys + 11.8km] << 0.5mt, "530"
+            );
+            track(ns[:roy.ys + 11.8km - 0.1ld, :vel.yv - 9km - 0.1dl]);
+            line_label(:left:s, ns[:vel.yv - 9km] << 0.5mt, "530");
+            track(ns[:vel.yv - 9km - 0.1ld, :vel.yv - 0.1dl]);
+        }
+
+        with link = "point.fr.Velluire", railway = :station {
+            track(ns[:vel.yv, :vel]);
+            statdot(ns[:vel]);
+            slabel(:left, ns[:vel] + (-1.5dt, 0.8dt), "Velluire");
+        }
+
+        with link = "line.fr.530" {
+            track(ns[:vel, :roc.yp - 17km + 0.1dl]);
+            line_label(:right:e, ns[:roc.yp - 17km] >> 0.5mt, "530");
+            track(
+                    ns[:roc.yp - 17km - 0.1dl, :roc.xp - 0.5md]
+                ..  ns[:roc.yp, :roc.yp + 0.1ld] << 0.5md >> 0.5mt
+            );
+        }
     }
 
-    with link = "point.fr.Clisson" {
-        statdot(:cat:ac25 :pax, ns[:cli]);
-        slabel(:right :cat:ac25 :pax, ns[:cli] + (1.3dt, 0dt), "Clisson");
-    }
+    with railway = :first :double :pax {
+        with link = "point.fr.La-Rochelle-Ville",
+             railway = :cat:ac25 :station
+        {
+            track(ns[:roc.yp, :roc.yn]);
+            statdot(ns[:roc]);
+            slabel(:left :bold, ns[:roc] + (-1.7dt, 3dt), "La Rochelle");
+        }
 
-    with link = "point.fr.La-Roche-sur-Yon" {
-        statdot(:cat:ac25 :pax, ns[:roy]);
-        slabel(:left :cat:ac25 :pax, ns[:roy] + (-1.7dt, 0.8dt),
-            "La Roche-sur-Yon"
-        );
-    }
+        with link = "line.fr.530" {
+            track(ns[:roc.yn - 0.1dl, :roc.yn + 8km + 0.1dl]);
+            line_label(:right:e, ns[:roc.yn + 8km] >> 0.5md, "530");
+            track(ns[:roc.yn + 8km - 0.1dl, :sla.yp + 0.1dl]);
+        }
 
-    with link = "point.fr.Velluire" {
-        statdot(:medium, ns[:vel]);
-        slabel(:left, ns[:vel] + (-1.5dt, 0.8dt), "Velluire");
-    }
+        with link = "point.fr.St-Laurent-de-la-Prée", railway = :station {
+            track(ns[:sla.yp, :sla]);
+            statdot(ns[:sla]);
+            slabel(:left, ns[:sla] + (0.6dt, 4.0dt),
+                "St-Laurent-de-la-Prée"
+            );
+        }
 
-    with link = "point.fr.La-Rochelle-Ville" {
-        statdot(:cat:ac25 :pax, ns[:roc]);
-        slabel(:left :cat:ac25 :pax, ns[:roc] + (-1.7dt, 0.5dt),
-            hbox(:right:top :bold, "La Rochelle")
-        );
-    }
+        with link = "line.fr.530" {
+            track(ns[:sla, :rof]);
+        }
 
-    with link = "point.fr.St-Laurent-de-la-Prée" {
-        statdot(:medium, ns[:sla]);
-        slabel(:left, ns[:sla] + (0.8dt, 1.3dt),
-            hbox(:left:top, "St-Laurent-de-la-Prée")
-        );
-    }
+        with link = "point.fr.Rochefort", railway = :station {
+            track(ns[:rof, :rof.ya]);
+            statdot(ns[:rof]);
+            slabel(:ne, ns[:rof] + (1.5dt, 0.8dt), "Rochefort");
+        }
 
-    with link = "point.fr.Rochefort" {
-        statdot(:pax, ns[:rof]);
-        slabel(:left :pax, ns[:rof] + (1.5dt, 0.8dt),
-            hbox(:right:top, "Rochefort")
-        );
-    }
+        with link = "line.fr.530" {
+            track(ns[:rof.ya - 0.1dl, :rof.ya + 4km + 0.1dl]);
+            line_label(:left:s, ns[:rof.ya + 4km] << 0.5md, "530");
+            track(ns[:rof.ya + 4km - 0.1dl, :cab.yc + 0.1dl]);
+        }
 
-    with link = "point.fr.Cabariot" {
-        statdot(:removed, ns[:cab]);
-        slabel(:right :removed, ns[:cab] + (0.5dt, -1.5dt), "Cabariot");
-    }
+        with link = "point.fr.Cabariot", railway = :station {
+            track(ns[:cab.yc, :cab]);
+            statdot(:removed, ns[:cab]);
+            slabel(:right :removed, ns[:cab] + (0.5dt, -1.5dt), "Cabariot");
+        }
 
-    with link = "point.fr.Taillebourg" {
-        statdot(:removed, ns[:tai]);
-        slabel(:left :removed, ns[:tai] + (-1.8dt, 1.5dt), "Taillebourg");
+        with link = "line.fr.530" {
+            track(ns[:cab, :cab + 11km + 0.1dl]);
+            line_label(:left:s, ns[:cab + 11km] << 0.5md, "530");
+            track(ns[:cab + 11km - 0.1dl, :tai.yj + 0.1dl]);
+        }
+
+        with link = "point.fr.Taillebourg", railway = :station {
+            track(ns[:tai.yj, :tai]);
+            statdot(:removed, ns[:tai]);
+            slabel(:left :removed, ns[:tai] + (-1.8dt, 1.7dt), "Taillebourg");
+        }
+
+        with link = "line.fr.530" {
+            track(ns[:tai, :tai + 4.5km + 0.1dl]);
+            line_label(:right:e, ns[:tai + 4.5km] >> 0.5md, "530");
+            track(ns[:tai + 4.5km - 0.1dl, :sai.yr + 0.1dl]);
+        }
     }
 }
 
@@ -293,7 +339,10 @@ with detail = 2 {
     let rp = path("d2.fr.539");
 
     with link = "line.fr.539" {
-        track(:first :cat:ac25 :pax, rp[:roc.yp, :dau]);
+        track(:first :cat:ac25 :pax,
+                rp[:roc.yp - 0.1ld, :roc.yp] << 0.5md >> 0.5mt
+            ..  rp[:roc.xp, :dau]
+        );
         track(:first :cat:ac25, rp[:dau, :pal]);
         track(:first :removed, rp[:pal, :f]);
 
