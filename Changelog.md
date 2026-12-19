@@ -8,6 +8,11 @@ Updates
 
 Corrections
 
+* Line _FR 530_ has regular passenger service between La Roche-sur-Yon and
+  La Rochelle. ([#196]
+
+[#196]: https://github.com/railwayhistory/map/pull/196
+
 
 ## 2026-11-21
 
