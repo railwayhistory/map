@@ -6,6 +6,9 @@ Additions
 
 Updates
 
+* Line _DE 6326_ (Schönwalde – Lubmin Gbf) has tourist service on weekends
+  during summer holidays since July 2026. ([#198])
+
 Corrections
 
 * Line _FR 530_ (Nantes – Saintes) has regular passenger service between La
@@ -16,6 +19,7 @@ Corrections
 
 [#196]: https://github.com/railwayhistory/map/pull/196
 [#197]: https://github.com/railwayhistory/map/pull/197
+[#198]: https://github.com/railwayhistory/map/pull/198
 
 
 ## 2026-11-21
