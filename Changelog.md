@@ -12,6 +12,8 @@ Changes with the new timetable on 2026-12-13
 * Line _DE 9107_ (Kiel – Schönberg) had passenger service extended to
   Probsteierhagen. Service was previously only extended to Schönkirchen
   rather than Schönberg, so this is now fixed. ([#202])
+* Line _DE 9203_/_NL GC_ (Gronau – Coevorden) had passenger service
+  re-established between Neuenhaus and Coevorden. ([#203])
 
 Other updates
 
@@ -35,6 +37,7 @@ Corrections
 [#200]: https://github.com/railwayhistory/map/pull/200
 [#201]: https://github.com/railwayhistory/map/pull/201
 [#202]: https://github.com/railwayhistory/map/pull/202
+[#203]: https://github.com/railwayhistory/map/pull/203
 
 
 ## 2026-11-21
