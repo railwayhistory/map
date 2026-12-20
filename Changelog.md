@@ -4,6 +4,11 @@
 
 Additions
 
+Changes with the new timetable on 2026-12-13
+
+* Line _DE 2556_ had passenger service re-activated between Alsdorf-Mariagrube
+  and the new stop of Alsdorf-Businesspark. ([#200])
+
 Updates
 
 * Line _DE 4950_ (Crailsheim – Stebbach) was double tracked between
@@ -23,6 +28,7 @@ Corrections
 [#197]: https://github.com/railwayhistory/map/pull/197
 [#198]: https://github.com/railwayhistory/map/pull/198
 [#199]: https://github.com/railwayhistory/map/pull/199
+[#200]: https://github.com/railwayhistory/map/pull/200
 
 
 ## 2026-11-21
