@@ -3,28 +3,10 @@ with detail = 2 {
     let mk = path("d2.de.4000");
 
     with link = "line.de.4000" {
-        track(:first :double :cat:ac15 :pax, mk[:man, :ras]);
-        track(:first :double :cat:ac15 :pax, mk[:ras, :fre]);
-        track(:first :double :cat:ac15 :pax, mk[:fre, :bad.yb]);
-        track(:first :double :pax, mk[:bad.yb, :wal]);
-        track(:first :pax, mk[:wal.yk, :erz]);
-        track(:first :double :cat:ac15 :pax, mk[:erz, :pet]);
-        track(:first :cat:ac15 :pax, mk[:pet, :kog]);
+        track(:first :double :cat:ac15 :pax, mk[:man, :etw]);
 
         line_badge(:cat:ac15 :pax, mk[:wie + 8km], "4000");
-        line_badge(:cat:ac15 :pax, mk[:etw + 4.5km], "4000");
-        line_badge(:cat:ac15 :pax, mk[:ach + 5km], "4000");
-        line_badge(:cat:ac15 :pax, mk[:ors + 8km], "4000");
-        line_badge(:cat:ac15 :pax, mk[:mul - 6.5km], "4000");
-        guide(:linenum :cat:ac15 :pax,
-                mk[:sli.y + 3.5km] >> 1dt
-            --  mk[:sli.y + 3.5km] >> 3dt
-        );
-        label(:linenum :cat:ac15 :pax, mk[:sli.y + 3.5km] >> 3dt,
-            hbox(:right:bottom :badgesize, "4000")
-        );
-        line_label(:left:e :double :pax, mk[:bad + 17km], "4000");
-        line_badge(:cat:ac15 :pax, mk[:rad + 8km], "4000");
+
     }
 
     with link = "point.de.Mannheim-Hbf" {
@@ -70,13 +52,55 @@ with detail = 2 {
         );
     }
 
-    with link = "point.de.Ettlingen-West" {
-        with layer = 1 marker(:statdot :cat:ac15 :pax, mk[:etw]);
+    with railway = :first :double :cat:ac15 :pax {
+        with link = "point.de.Ettlingen-West" {
+            statdot(mk[:etw]);
+        }
+
+        with link = "line.de.4000" {
+            track(mk[:etw, :etw + 5km + 0.1dl]);
+            line_label(:left:nw, mk[:etw + 5km] << 0.5md, "4000");
+            track(:casing, mk[:etw + 5km - 0.1dl, :ras.yd + 0.1ld]);
+        }
+
+        with link = "point.de.Rastatt", railway = :station {
+            track(:casing, mk[:ras.yd, :ras.yw]);
+            statdot(mk[:ras]);
+            slabel(:right, mk[:ras] + (0.6km, 0dt) + (1.5dt, 1.8dt),
+                "Rastatt"
+            );
+        }
+
+        with link = "line.de.4000" {
+            track(:casing,
+                    mk[:ras.yw - 0.1dl, :ras.yw]
+                ..  mk[:rts.xb, :rts.xb + 0.1dl]
+            );
+            track(mk[:rts.xb, :rts.yb]);
+            track(mk[:rts.yb, :oos]);
+        }
     }
 
-    with link = "point.de.Rastatt" {
-        with layer = 1 marker(:statdot :cat:ac15 :pax, mk[:ras]);
-        slabel(:right :cat:ac15 :pax, mk[:ras] + (2.5dt, 1.8dt), "Rastatt");
+    with link = "line.de.4000" {
+        track(:first :double :cat:ac15 :pax, mk[:oos, :fre]);
+        track(:first :double :cat:ac15 :pax, mk[:fre, :bad.yb]);
+        track(:first :double :pax, mk[:bad.yb, :wal]);
+        track(:first :pax, mk[:wal.yk, :erz]);
+        track(:first :double :cat:ac15 :pax, mk[:erz, :pet]);
+        track(:first :cat:ac15 :pax, mk[:pet, :kog]);
+
+        line_badge(:cat:ac15 :pax, mk[:ach + 5km], "4000");
+        line_badge(:cat:ac15 :pax, mk[:ors + 8km], "4000");
+        line_badge(:cat:ac15 :pax, mk[:mul - 6.5km], "4000");
+        guide(:linenum :cat:ac15 :pax,
+                mk[:sli.y + 3.5km] >> 1dt
+            --  mk[:sli.y + 3.5km] >> 3dt
+        );
+        label(:linenum :cat:ac15 :pax, mk[:sli.y + 3.5km] >> 3dt,
+            hbox(:right:bottom :badgesize, "4000")
+        );
+        line_label(:left:e :double :pax, mk[:bad + 17km], "4000");
+        line_badge(:cat:ac15 :pax, mk[:rad + 8km], "4000");
     }
 
     with link = "point.de.Baden-Baden" {
@@ -262,10 +286,9 @@ with detail = 2 {
     with link = "line.de.4020" {
         track(:first :double :cat:ac15 :pax, mr[:man.yk, :hoc.ys]);
         track(:first :double :cat:ac15 :pax, mr[:nlu.yw, :kar.yh]);
-        track(:first :double :cat:ac15 :pax, mr[:kar.yd, :ras.yd]);
+        track(:first :double :cat:ac15 :pax, mr[:kar.yd, :dam]);
 
         line_badge(:cat:ac15 :pax, mr[:gra + 8km], "4020");
-        line_badge(:cat:ac15 :pax, mr[:dam + 3.5km], "4020");
     }
 
     with link = "point.de.Mannheim-Neckarau" {
@@ -291,11 +314,26 @@ with detail = 2 {
         with layer = 1 marker(:statdot :cat:ac15 :pax, mr[:hag]);
     }
 
-    with link = "point.de.Durmersheim" {
-        with layer = 2 marker(:statdot :cat:ac15 :pax, mr[:dur]);
-        slabel(:left :cat:ac15 :pax, mr[:dur] + (0.3dt, -2dt),
-            vbox(:right:middle, "Durmers-", "heim   ")
-        );
+    with railway = :first :double :cat:ac15 :pax {
+        with link = "line.de.4020" {
+            track(mr[:dam - 0.1dl, :bas.yr + 0.1dl]);
+            track(mr[:bas.yr, :dur]);
+        }
+
+        with link = "point.de.Durmersheim" {
+            with layer = 1 statdot(mr[:dur]);
+            slabel(:left, mr[:dur] + (0.3dt, -2dt),
+                vbox(:right:middle, "Durmers-", "heim   ")
+            );
+        }
+
+        with link = "line.de.4020" {
+            track(mr[:dur, :dur + 4km + 0.1dl]);
+            line_label(
+                :right:e, mr[:dur + 4km] >> 0.5md, (0dt, -0.2dt), "4020"
+            );
+            track(mr[:dur + 4km - 0.1dl, :ras.yd + 0.1dl]);
+        }
     }
 }
 

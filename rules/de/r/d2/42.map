@@ -131,7 +131,7 @@ with detail = 2 {
     let rw = path("d2.de.4242");
 
     with link = "line.de.4242" {
-        track(:second, rw[:ras.yw, :win]);
+        track(:second :casing, rw[:ras.yw, :win]);
         track(:second :removed, rw[:win, :wig]);
 
         guide(:linenum,
@@ -317,7 +317,26 @@ with detail = 2 {
 
 # DE 4280.  Bashaide - Haltingen
 with detail = 2 {
+    let br = path("d2.de.4280.r");
     let sh = path("d2.de.4280.1");
+    let mk = path("d2.de.4000");
+
+    with railway = :first :double :cat:ac15 :pax {
+        with link = "line.de.4280" {
+            with layer = -1 track(
+                    br[:bas.yr - 0.1dl, :bas.yr]
+                ..  br[:bas.xr, :bas.xr + 1km + 0.1dl] << 0.5md
+            );
+            line_label(
+                :left:w, br[:bas.xr + 1km] << 0.5md, (0dt, -0.2dt), "4280"
+            );
+            with layer = -1 track(
+                    br[:bas.xr + 1km - 0.1dl, :rts.zb] << 0.5md
+                ..  mk[:rts.xb, :rts.xb + 0.1dl] >> 1ms >> 1md
+                ..  mk[:rts.yb, :rts.yb + 0.1dl]
+            );
+        }
+    }
 
     with link = "line.de.4280" {
         track(:first :double :cat:ac15 :pax, sh[:sli.y, :eim.y]);
