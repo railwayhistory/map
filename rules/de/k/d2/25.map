@@ -464,15 +464,39 @@ with detail = 2 {
 with detail = 2 {
     let mg = path("d2.de.2556");
 
-    with link = "line.de.2556" {
-        with layer = -4 track(:second :removed, mg[:mar.f, :gru]);
-        with layer = 1 line_badge(
-            :removed, mg[:gru - 2.8km] >> 0.4dt @ 5, "2556"
-        );
+    with railway = :second :pax {
+        with link = "line.de.2556" {
+            track(mg[:kel.ym - 0.1dl, :mar.yk + 0.1dl]);
+        }
+
+        with link = "point.de.Mariagrube", railway = :station {
+            track(mg[:mar.yk, :mar.yg]);
+            statdot(mg[:mar]);
+        }
+
+        with link = "line.de.2556" {
+            track(mg[:mar.yg - 0.1dl, :alb]);
+        }
+
+        with link = "point.de.Alsdorf-Businesspark" {
+            statdot(mg[:alb]);
+        }
     }
 
-    with link = "point.de.Siersdorf-Grube-Mayrisch" {
-        with layer = 1 marker(:statdot :removed, mg[:gru]);
+    with railway = :second :nopax {
+        with link = "line.de.2556" {
+            track(mg[:alb, :sie + 0.1dl]);
+        }
+    }
+
+    with railway = :second :removed {
+        with link = "line.de.2556" {
+            track(mg[:sie, :gru]);
+        }
+
+        with link = "point.de.Siersdorf-Grube-Mayrisch" {
+            with layer = 1 marker(:statdot :removed, mg[:gru]);
+        }
     }
 }
 
