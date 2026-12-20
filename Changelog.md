@@ -9,6 +9,9 @@ Changes with the new timetable on 2026-12-13
 * Line _DE 2556_ had passenger service re-activated between Alsdorf-Mariagrube
   and the new stop of Alsdorf-Businesspark. ([#200])
 * Line _DE 4280_ opened between Bashaide and Rastatt Süd. ([#201])
+* Line _DE 9107_ (Kiel – Schönberg) had passenger service extended to
+  Probsteierhagen. Service was previously only extended to Schönkirchen
+  rather than Schönberg, so this is now fixed. ([#202])
 
 Other updates
 
@@ -31,6 +34,7 @@ Corrections
 [#199]: https://github.com/railwayhistory/map/pull/199
 [#200]: https://github.com/railwayhistory/map/pull/200
 [#201]: https://github.com/railwayhistory/map/pull/201
+[#202]: https://github.com/railwayhistory/map/pull/202
 
 
 ## 2026-11-21
