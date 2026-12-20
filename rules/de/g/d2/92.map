@@ -44,31 +44,42 @@ with detail = 2 {
 with detail = 2 {
     let gl = path("d2.de.9203");
 
-    with link = "line.de.9203" {
-        with layer = -4 track(:second :removed, gl[:gro.b, :ach]);
-        guide(:removed,
-                gl[:gro.b + 4km] >> 0.7dt
-            --  gl[:gro.b + 4km] >> 2.5dt
-        );
-        label(gl[:gro.b + 4km] >> 2.5dt,
-            hbox(:left:middle :badgesize :removed, " 9203")
-        );
-
-        with layer = -2 track(:second, gl[:ach, :ben]);
-        with layer = -1 track(:second :pax, gl[:ben.a, :nha]);
-        with layer = 1 line_badge(:pax, gl[:nha - 13km], "9203");
-
-        with layer = -2 track(:second, gl[:nha, :cog]);
-        with layer = 1 line_badge(:open, gl[:cog - 8km] >> 0.2dt, "9203");
+    with railway = :second :pax :removed {
+        with link = "line.de.9203" {
+            track(gl[:gro.b, :gro.b + 4km + 0.1dl]);
+            line_label(:right:w, gl[:gro.b + 4km] >> 0.5mt, "9203");
+            track(gl[:gro.b + 4km - 0.1dl, :ach]);
+        }
     }
 
-    with link = "point.de.Achterberg" {
-        with layer = 1 marker(:refdt :left, gl[:ach]);
+    with railway = :second :nopax {
+        with link = "point.de.Achterberg" {
+            marker(:left :ref, gl[:ach] << 0.5mt);
+        }
+
+        with link = "line.de.9203" {
+            track(:casing,
+                    gl[:ach - 0.1dl, :ben.xg]
+                ..  gl[:ben.yg, :ben.yg + 0.1dl] << 0.5md << 1ms << 0.5mt
+            );
+        }
+
+        with link = "point.de.Bad-Bentheim-Nord" {
+            statdot(gl[:ben.yg] << 0.5md << 1ms << 0.5mt);
+        }
     }
 
-    with link = "point.de.Neuenhaus" {
-        with layer = 1 marker(:statdot :pax, gl[:nha]);
-        slabel(:left :pax, gl[:nha] + (-1.8dt, 0.8dt), "Neuenhaus");
+    with railway = :second :pax {
+        with link = "line.de.9203" {
+            track(
+                    gl[:ben.yg, :ben.yc] << 0.5md << 1ms << 0.5mt
+                ..  gl[:ben.xc + 1md, :ben.yc + 8km + 0.1dl]
+            );
+            line_label(:right:sw, gl[:ben.yc + 8km] >> 0.5mt, "9203");
+            track(gl[:ben.yc + 8km - 0.1dl, :cog - 8km + 0.1dl]);
+            line_label(:left:n, gl[:cog - 8km] << 0.5mt, "9203");
+            track(gl[:cog - 8km - 0.1dl, :cog]);
+        }
     }
 }
 
