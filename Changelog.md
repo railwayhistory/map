@@ -14,8 +14,19 @@ Changes with the new timetable on 2026-12-13
   rather than Schönberg, so this is now fixed. ([#202])
 * Line _DE 9203_/_NL GC_ (Gronau – Coevorden) had passenger service
   re-established between Neuenhaus and Coevorden. ([#203])
-* Line _LV VI_ (Ventspils – Indra-eksp.) lost passenger service between
+* Line _LT NT_ (Naujoji Vilnia – Turmantas)/_LV KK_ (Kārsava – Kurcums)
+  gained passenger service between Daugavpils and Turmantas. ([#205])
+* Line _LV VI_ (Ventspils – Indra) lost passenger service between
   Krāslava and Indra. ([#204])
+* Line _PL 39_ (Olecko - Suwałki) re-gained passenger service. ([#210])
+* Line _PL 41_ (Ełk – Granica Państwa Gołdap) regained passenger service
+  between Ełk and Olecko. ([#210])
+* Line _PL 131_ (Chorzów Batory – Tczew) re-gained passenger service
+  between Zduńska Wola and Poddębice. ([#211])
+* Line _PL 208_ (Działdowo – Chojnice) re-gained passenger service between
+  Laskowice Pomorskie and Wierzchucin. ([#206])
+* Line _PL 236_ (Wągrowiec – Drawski Młyn) re-opened with passenger
+  service between Wągrowiec and Rogoźno Wielkopolskie. ([#208])
 
 Other updates
 
@@ -41,6 +52,11 @@ Corrections
 [#202]: https://github.com/railwayhistory/map/pull/202
 [#203]: https://github.com/railwayhistory/map/pull/203
 [#204]: https://github.com/railwayhistory/map/pull/204
+[#205]: https://github.com/railwayhistory/map/pull/205
+[#206]: https://github.com/railwayhistory/map/pull/206
+[#208]: https://github.com/railwayhistory/map/pull/208
+[#210]: https://github.com/railwayhistory/map/pull/210
+[#211]: https://github.com/railwayhistory/map/pull/211
 
 
 ## 2026-11-21
