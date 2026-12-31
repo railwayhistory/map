@@ -18,6 +18,8 @@ Changes with the new timetable on 2026-12-13
   gained passenger service between Daugavpils and Turmantas. ([#205])
 * Line _LV VI_ (Ventspils – Indra) lost passenger service between
   Krāslava and Indra. ([#204])
+* Line _PL 25_ (Łódź Kaliska – Dębica) re-gained passenger service between
+  Ocice and Padew. ([#213])
 * Line _PL 39_ (Olecko - Suwałki) re-gained passenger service. ([#210])
 * Line _PL 41_ (Ełk – Granica Państwa Gołdap) regained passenger service
   between Ełk and Olecko. ([#210])
@@ -57,6 +59,7 @@ Corrections
 [#208]: https://github.com/railwayhistory/map/pull/208
 [#210]: https://github.com/railwayhistory/map/pull/210
 [#211]: https://github.com/railwayhistory/map/pull/211
+[#213]: https://github.com/railwayhistory/map/pull/213
 
 
 ## 2026-11-21
