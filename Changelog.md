@@ -21,7 +21,7 @@ Changes with the new timetable on 2026-12-13
 * Line _PL 208_ (Działdowo – Chojnice) re-gained passenger service between
   Laskowice Pomorskie and Wierzchucin. ([#206])
 * Line _PL 236_ (Wągrowiec – Drawski Młyn) re-opened with passenger
-  service between Wągrowiec and Rogoźno Wielkopolskie. ([#207])
+  service between Wągrowiec and Rogoźno Wielkopolskie. ([#208])
 
 Other updates
 
@@ -49,7 +49,7 @@ Corrections
 [#204]: https://github.com/railwayhistory/map/pull/204
 [#205]: https://github.com/railwayhistory/map/pull/205
 [#206]: https://github.com/railwayhistory/map/pull/206
-[#207]: https://github.com/railwayhistory/map/pull/207
+[#208]: https://github.com/railwayhistory/map/pull/208
 
 
 ## 2026-11-21
