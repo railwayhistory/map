@@ -21,6 +21,8 @@ Changes with the new timetable on 2026-12-13
 * Line _PL 39_ (Olecko - Suwałki) re-gained passenger service. ([#210])
 * Line _PL 41_ (Ełk – Granica Państwa Gołdap) regained passenger service
   between Ełk and Olecko. ([#210])
+* Line _PL 131_ (Chorzów Batory – Tczew) re-gained passenger service
+  between Zduńska Wola and Poddębice. ([#211])
 * Line _PL 208_ (Działdowo – Chojnice) re-gained passenger service between
   Laskowice Pomorskie and Wierzchucin. ([#206])
 * Line _PL 236_ (Wągrowiec – Drawski Młyn) re-opened with passenger
@@ -54,6 +56,7 @@ Corrections
 [#206]: https://github.com/railwayhistory/map/pull/206
 [#208]: https://github.com/railwayhistory/map/pull/208
 [#210]: https://github.com/railwayhistory/map/pull/210
+[#211]: https://github.com/railwayhistory/map/pull/211
 
 
 ## 2026-11-21
