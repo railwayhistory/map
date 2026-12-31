@@ -18,6 +18,8 @@ Changes with the new timetable on 2026-12-13
   gained passenger service between Daugavpils and Turmantas. ([#205])
 * Line _LV VI_ (Ventspils – Indra) lost passenger service between
   Krāslava and Indra. ([#204])
+* Line _PL 208_ (Działdowo - Chojnice) re-gained passenger service between
+  Laskowice Pomorskie and Wierzchucin. ([#206])
 
 Other updates
 
@@ -44,6 +46,7 @@ Corrections
 [#203]: https://github.com/railwayhistory/map/pull/203
 [#204]: https://github.com/railwayhistory/map/pull/204
 [#205]: https://github.com/railwayhistory/map/pull/205
+[#206]: https://github.com/railwayhistory/map/pull/206
 
 
 ## 2026-11-21
