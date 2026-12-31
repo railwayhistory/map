@@ -18,6 +18,9 @@ Changes with the new timetable on 2026-12-13
   gained passenger service between Daugavpils and Turmantas. ([#205])
 * Line _LV VI_ (Ventspils – Indra) lost passenger service between
   Krāslava and Indra. ([#204])
+* Line _PL 39_ (Olecko - Suwałki) re-gained passenger service. ([#210])
+* Line _PL 41_ (Ełk – Granica Państwa Gołdap) regained passenger service
+  between Ełk and Olecko. ([#210])
 * Line _PL 208_ (Działdowo – Chojnice) re-gained passenger service between
   Laskowice Pomorskie and Wierzchucin. ([#206])
 * Line _PL 236_ (Wągrowiec – Drawski Młyn) re-opened with passenger
@@ -50,6 +53,7 @@ Corrections
 [#205]: https://github.com/railwayhistory/map/pull/205
 [#206]: https://github.com/railwayhistory/map/pull/206
 [#208]: https://github.com/railwayhistory/map/pull/208
+[#210]: https://github.com/railwayhistory/map/pull/210
 
 
 ## 2026-11-21
